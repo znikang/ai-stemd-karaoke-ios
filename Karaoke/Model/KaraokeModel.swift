@@ -116,6 +116,12 @@ final class KaraokeModel: ObservableObject {
         timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.poll() }
         }
+        // CI screenshots (.github/workflows/ios-screens.yml): sing the made-up song.
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("-demoSing"), let k = songs.first?.key {
+            if args.contains("-demoFire") { defaultBackground = .fire }
+            sing(k, at: 18)
+        }
     }
 
     func flash(_ m: String) { message = m }
