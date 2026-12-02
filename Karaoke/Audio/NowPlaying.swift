@@ -40,7 +40,7 @@ final class NowPlaying {
         shown = (m.title, m.playing, sec)
         MPNowPlayingInfoCenter.default().nowPlayingInfo = [
             MPMediaItemPropertyTitle: m.title,
-            MPMediaItemPropertyArtist: m.vocalsOn ? "卡拉OK · 原唱" : "卡拉OK · 伴唱",
+            MPMediaItemPropertyArtist: m.vocalsOn ? "Fire卡啦Ok · 原唱" : "Fire卡啦Ok · 伴唱",
             MPMediaItemPropertyPlaybackDuration: m.duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: m.position,
             MPNowPlayingInfoPropertyPlaybackRate: m.playing ? Double(m.tempo) : 0.0,

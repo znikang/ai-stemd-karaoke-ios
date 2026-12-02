@@ -1,4 +1,4 @@
-# 卡拉OK for iPhone（StemKaraoke iOS）
+# Fire卡啦Ok for iPhone（StemKaraoke iOS）
 
 用自己的歌唱 KTV：分出人聲和伴奏，原唱／伴唱一鍵切換，畫面放逐字變色的字幕和會跟著節拍動的背景，也可以投到電視。
 和 Android 版 [ai-stemd-karaoke](https://github.com/znikang/ai-stemd-karaoke) 同一套做法，播放引擎、分離、歌詞對時間的 C++ 和 [StemDJ](https://github.com/znikang/ai-stemdj) 共用。

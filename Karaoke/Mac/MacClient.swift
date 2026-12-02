@@ -152,7 +152,7 @@ final class MacClient: ObservableObject {
     func pair(_ mac: MacService, code: String) async throws {
         let body = try JSONSerialization.data(withJSONObject: [
             "code": code.trimmingCharacters(in: .whitespaces),
-            "device": "卡拉OK（\(UIDevice.current.name)）",
+            "device": "Fire卡啦Ok（\(UIDevice.current.name)）",
         ])
         let o = try await json(mac, "POST", "/pair", body: body, auth: false)
         guard let t = o["token"] as? String else { throw MacError.bad }
