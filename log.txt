@@ -1,0 +1,80 @@
+2026-12-02 09:04:35.123 Df Karaoke[8544:6f15] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.znikang.karaoke-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-02 09:04:35.455 Df Karaoke[8544:6f15] [com.apple.amp.mediaremote:NowPlaying] [MRNowPlayingOriginClient] Creating MRNowPlayingOriginClient for origin <origin:Loading…:1280262988:LH>
+2026-12-02 09:04:35.466 Df Karaoke[8544:6f15] [com.apple.amp.mediaremote:MediaRemote] Set: origin-Loading…-1280262988/client-com.znikang.karaoke-8544/player-MediaRemote-DefaultPlayer setting ActivePlayerPath to <<MRPlayer: 0x6000017639c0> {
+    audioSessionID = 0;
+    audioSessionType = Default;
+    displayName = "Default Player";
+    identifier = "MediaRemote-DefaultPlayer";
+}>
+2026-12-02 09:04:35.466 Df Karaoke[8544:6f18] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
+2026-12-02 09:04:35.467 Df Karaoke[8544:6f18] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
+2026-12-02 09:04:35.467 Df Karaoke[8544:6f18] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
+2026-12-02 09:04:35.467 Df Karaoke[8544:6f15] [com.apple.amp.mediaremote:rr] Request: setNowPlayingPlayer<1B5C04D4-F564-4CCD-8408-6AC89D85EA59> for origin-Loading…-1280262988/client-com.znikang.karaoke-8544/player-MediaRemote-DefaultPlayer because New player origin-Loading…-1280262988/client-com.znikang.karaoke-8544/player-MediaRemote-DefaultPlayer was added
+2026-12-02 09:04:35.467 Df Karaoke[8544:6f15] [com.apple.xpc:connection] [0x600003d06670] activating connection: mach=true listener=false peer=false name=com.apple.mediaremoted.xpc
+2026-12-02 09:04:35.468 Df Karaoke[8544:6f15] [com.apple.amp.mediaremote:MediaRemote] MediaRemote server initializing
+2026-12-02 09:04:35.468 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl_Oversize] [RCC] reevaluateCanBeNowPlayingApplication: canBeNowPlayingApplication=YES playerPath=origin-Loading…-1280262988/client-com.znikang.karaoke-8544/player-MediaRemote-DefaultPlayer commands=(
+    "<MPRemoteCommand: 0x60000214f1b0 type=Play (0) enabled=YES handlers=[0x600000c5c540]>"
+)
+2026-12-02 09:04:35.474 Df Karaoke[8544:6f1c] [com.apple.amp.mediaremote:rr] Response: setNowPlayingPlayer<1B5C04D4-F564-4CCD-8408-6AC89D85EA59> returned for origin-iPhone-1280262988/client-com.znikang.karaoke-8544/player-MediaRemote-DefaultPlayer in 0.0071 seconds
+2026-12-02 09:04:35.493 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] <MPRemoteCommandCenter: 0x101814240 (origin-iPhone-1280262988/client-com.znikang.karaoke-8544/player-MediaRemote-DefaultPlayer)> [MPRemoteCommandCenter] setSupportedCommands (
+    "<MRCommandInfo: 0x60000025ff20, SeekToPlaybackPosition, enabled = 1, options = {\134n    kMRMediaRemoteCommandInfoCanBeControlledByScrubbingKey = 0;\134n    kMRMediaRemoteCommandInfoSupportsReferencePosition = 0;\134n}>",
+    "<MRCommandInfo: 0x60000025efa0, PreviousTrack, enabled = 1, options = {\134n}>",
+    "<MRCommandInfo: 0x60000025f700, NextTrack, enabled = 1, options = {\134n}>",
+    "<MRCommandInfo: 0x60000025f6e0, TogglePlayPause, enabled = 1, options = {\134n}>",
+    "<MRCommandInfo: 0x60000025f720, Pause, enabled = 1, options = {\134n}>",
+    "<MRCommandInfo: 0x60000025eee0, Play, enabled = 1, options = {\134n}>"
+)
+2026-12-02 09:04:35.493 Df Karaoke[8544:6f15] [com.apple.amp.mediaremote:NowPlaying] [MRNowPlaying] MRMediaRemoteSetCanBeNowPlayingForPlayer origin-iPhone-1280262988/client-com.znikang.karaoke-8544/player-MediaRemote-DefaultPlayer set to YES
+2026-12-02 09:04:35.494 Df Karaoke[8544:6f15] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
+2026-12-02 09:04:35.494 Df Karaoke[8544:6f15] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
+2026-12-02 09:04:35.494 Df Karaoke[8544:6f15] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
+2026-12-02 09:04:35.561 Df Karaoke[8544:6f18] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-02 09:04:35.566 Df Karaoke[8544:6f18] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting nowPlayingInfo with mergePolicy Replace: <NSCFDictionary 0x600000292b00 {
+	kMRMediaRemoteNowPlayingInfoDuration = 60
+	kMRMediaRemoteNowPlayingInfoElapsedTime = 19.76380037028247
+	kMRMediaRemoteNowPlayingInfoContentItemIdentifier = 2C8F8FDE-0FE8-4452-BD66-44695BEBBB41
+	kMRMediaRemoteNowPlayingInfoArtist = 卡拉OK · 原唱
+	kMRMediaRemoteNowPlayingInfoPlaybackRate = 1
+	kMRMediaRemoteNowPlayingInfoTitle = 示範歌曲（模擬器截圖）
+	kMRMediaRemoteNowPlayingInfoTimestamp = 2026-12-02 09:04:35 +0000
+}>
+2026-12-02 09:04:35.566 Df Karaoke[8544:6f18] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting nowPlayingInfo artwork: (null)
+2026-12-02 09:04:35.567 Df Karaoke[8544:6f18] [com.apple.amp.mediaremote:NowPlaying] PlaybackQueueInvalidation: NowPlayingItem for origin-iPhone-1280262988/client-com.znikang.karaoke-8544/player-MediaRemote-DefaultPlayer changed from
+ item:<(null)>
+ -> 
+item:<2C8F8FDE-0FE8-4452-BD66-44695BEBBB41/示範歌曲（模擬器截圖）/CalculatedPlaybackPosition: 19.769592/PlaybackRate: 1.000000>
+2026-12-02 09:04:35.577 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
+2026-12-02 09:04:35.905 Df Karaoke[8544:6f15] [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
+2026-12-02 09:04:35.914 Df Karaoke[8544:6f18] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002107610; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.znikang.karaoke-default; status: none> was:ancestor
+2026-12-02 09:04:35.914 Df Karaoke[8544:6f18] [com.apple.BackBoard:EventDelivery] observerPolicyDidChange: 0x600002107610 -> <_UIKeyWindowSceneObserver: 0x600000c0d500>
+2026-12-02 09:04:35.914 Df Karaoke[8544:6f15] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 0; scene: UIWindowScene: 0x101a0dcc0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.znikang.karaoke-default
+2026-12-02 09:04:36.102 E  Karaoke[8544:6f2a] [com.apple.coreaudio:AMCP]  57611          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-02 09:04:39.676 Df Karaoke[8544:6f15] [com.apple.app_launch_measurement:General] Bailing responsive launch check as reached maximum count
+2026-12-02 09:04:39.677 Df Karaoke[8544:6f15] [com.apple.network:activity] <nw_activity 50:1 [578FB546-6610-4338-B7C8-48A7BBB11A5F] (global parent) (reporting strategy default) complete (reason failure)> complete with reason 3 (failure), duration 6862ms
+2026-12-02 09:04:39.677 Df Karaoke[8544:6f15] [com.apple.network:activity] <nw_activity 50:2 [43438E26-76F9-4992-8CEA-606FCFB744BD] (reporting strategy default) complete (reason failure)> complete with reason 3 (failure), duration 6862ms
+2026-12-02 09:04:39.677 Df Karaoke[8544:6f15] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [578FB546-6610-4338-B7C8-48A7BBB11A5F] (global parent) (reporting strategy default) complete (reason failure)>
+2026-12-02 09:04:39.677 Df Karaoke[8544:6f15] [com.apple.network:activity] Unset the global parent activity
+2026-12-02 09:04:39.677 Df Karaoke[8544:6f15] [com.apple.app_launch_measurement:General] Bailing responsive launch check as reached maximum count
+2026-12-02 09:04:39.855 Df Karaoke[8544:6f18] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-02 09:04:39.856 Df Karaoke[8544:6f18] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting identical nowPlayingInfo, skipping update.
+2026-12-02 09:04:39.872 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
+2026-12-02 09:04:44.991 Df Karaoke[8544:6f1b] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-02 09:04:44.994 Df Karaoke[8544:6f1b] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting identical nowPlayingInfo, skipping update.
+2026-12-02 09:04:45.015 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
+2026-12-02 09:04:46.414 E  Karaoke[8544:6f2a] [com.apple.coreaudio:AMCP]  57611          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-02 09:04:49.891 Df Karaoke[8544:6f21] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-02 09:04:49.892 Df Karaoke[8544:6f21] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting identical nowPlayingInfo, skipping update.
+2026-12-02 09:04:49.917 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
+2026-12-02 09:04:51.650 E  Karaoke[8544:6f2a] [com.apple.coreaudio:AMCP]  57611          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-02 09:04:54.820 Df Karaoke[8544:6f21] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-02 09:04:54.821 Df Karaoke[8544:6f21] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting identical nowPlayingInfo, skipping update.
+2026-12-02 09:04:54.832 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
+2026-12-02 09:04:59.818 Df Karaoke[8544:6f21] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-02 09:04:59.818 Df Karaoke[8544:6f21] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting identical nowPlayingInfo, skipping update.
+2026-12-02 09:04:59.828 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
+2026-12-02 09:05:05.059 Df Karaoke[8544:6f21] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-02 09:05:05.063 Df Karaoke[8544:6f21] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting identical nowPlayingInfo, skipping update.
+2026-12-02 09:05:05.066 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
+2026-12-02 09:05:09.796 Df Karaoke[8544:6f1c] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-02 09:05:09.797 Df Karaoke[8544:6f1c] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting identical nowPlayingInfo, skipping update.
+2026-12-02 09:05:09.822 Df Karaoke[8544:6f15] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
