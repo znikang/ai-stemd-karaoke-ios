@@ -70,7 +70,9 @@ final class LocalSeparator: @unchecked Sendable {
 
     /// Blocking: decode `file`, separate, write the 4 WAVs into `outDir`.
     /// Call from a background thread. `onProgress` gets 0…1 (decode = first 3 %).
-    func separate(file: URL, outDir: URL, useCoreML: Bool, onProgress: @escaping (String, Double) -> Void) throws {
+    /// Separates `file` into 伴奏 (every stem but the vocals, summed) and 人聲, in memory:
+    /// no stem files are written (they go straight to AAC, SongStore.saveParts).
+    func separateParts(file: URL, useCoreML: Bool, onProgress: @escaping (String, Double) -> Void) throws -> (inst: Stereo, voc: Stereo) {
         lock.lock()
         defer { lock.unlock() }
         if sep == nil {
@@ -81,10 +83,10 @@ final class LocalSeparator: @unchecked Sendable {
             report = String(cString: sdj_separator_report(s))
                 + String(format: "可用記憶體：%.1f GB", Double(os_proc_available_memory()) / 1e9)
         }
-        guard let s = sep else { return }
+        guard let s = sep else { throw SepError.message("模型載入失敗") }
         onProgress("解碼音檔", 0)
         let audio = try Stereo.decode(file)
-        try FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
+        let n = audio.count
 
         // Poll the C++ progress while it runs.
         final class Flag: @unchecked Sendable {
@@ -95,19 +97,30 @@ final class LocalSeparator: @unchecked Sendable {
         let running = Flag()
         let poller = Thread {
             while running.value {
-                onProgress("iPhone 分軌中", 0.03 + 0.97 * Double(sdj_separator_progress(s)))
+                onProgress("分離人聲中", 0.03 + 0.97 * Double(sdj_separator_progress(s)))
                 Thread.sleep(forTimeInterval: 0.25)
             }
         }
         poller.start()
-        let err = audio.left.withUnsafeBufferPointer { l in
+        defer { running.value = false }
+        var il = [Float](repeating: 0, count: n), ir = il, vl = il, vr = il
+        let err: UnsafePointer<CChar>? = audio.left.withUnsafeBufferPointer { l in
             audio.right.withUnsafeBufferPointer { r in
-                sdj_separate(s, l.baseAddress, r.baseAddress, Int64(l.count), outDir.path)
+                il.withUnsafeMutableBufferPointer { a in
+                    ir.withUnsafeMutableBufferPointer { b in
+                        vl.withUnsafeMutableBufferPointer { c in
+                            vr.withUnsafeMutableBufferPointer { d in
+                                sdj_separate_parts(s, l.baseAddress, r.baseAddress, Int64(n),
+                                                   a.baseAddress, b.baseAddress, c.baseAddress, d.baseAddress)
+                            }
+                        }
+                    }
+                }
             }
         }
-        running.value = false
         if let err { throw SepError.message(String(cString: err)) }
         onProgress("完成", 1)
+        return (Stereo(left: il, right: ir), Stereo(left: vl, right: vr))
     }
 
     /// Frees the model (~1–2 GB) when no song is waiting, e.g. before SenseVoice runs.

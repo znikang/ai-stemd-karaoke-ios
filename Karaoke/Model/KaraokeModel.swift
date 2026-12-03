@@ -167,17 +167,13 @@ final class KaraokeModel: ObservableObject {
         for url in urls {
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-            try? FileManager.default.createDirectory(at: tmp, withIntermediateDirectories: true)
-            let copy = tmp.appendingPathComponent(url.lastPathComponent)
-            do { try FileManager.default.copyItem(at: url, to: copy) } catch {
-                flash("讀不了「\(url.lastPathComponent)」：\(error.localizedDescription)")
+            // One copy, straight into the song's folder (no temporary copy first).
+            guard let key = SongStore.fileKey(url) else {
+                flash("讀不了「\(url.lastPathComponent)」")
                 continue
             }
-            defer { try? FileManager.default.removeItem(at: tmp) }
-            guard let key = SongStore.fileKey(copy) else { continue }
             if songs.contains(where: { $0.key == key }) { continue }
-            do { try store.keepSource(copy, key) } catch {
+            do { try store.keepSource(url, key) } catch {
                 flash("存不了「\(url.lastPathComponent)」：\(error.localizedDescription)")
                 continue
             }
@@ -470,7 +466,6 @@ final class KaraokeModel: ObservableObject {
         let title = song.title
         let sep = local
         let store = self.store
-        let tmpDir = store.dir(key).appendingPathComponent("sep", isDirectory: true)
         let coreML = useCoreML
         Task {
             do {
@@ -480,17 +475,17 @@ final class KaraokeModel: ObservableObject {
                     }
                 }
                 let t0 = Date()
+                // Separated in memory, the two parts straight to AAC: no stem files in between.
                 try await Task.detached(priority: .userInitiated) {
-                    try sep.separate(file: src, outDir: tmpDir, useCoreML: coreML) { stage, p in
-                        Task { @MainActor in self.setJob(Job(id: key, title: title, stage: stage == "iPhone 分軌中" ? "分離人聲中" : stage, progress: p)) }
+                    let (inst, voc) = try sep.separateParts(file: src, useCoreML: coreML) { stage, p in
+                        Task { @MainActor in self.setJob(Job(id: key, title: title, stage: stage, progress: p)) }
                     }
-                }.value
-                setJob(Job(id: key, title: title, stage: "存成伴奏和人聲", progress: 1))
-                try await Task.detached(priority: .userInitiated) {
-                    let names = ["drums", "bass", "other", "vocals"]
-                    let files = names.map { tmpDir.appendingPathComponent("\($0).wav") }
-                    try store.makeParts(key, stems: files, vocals: files[3])
-                    try? FileManager.default.removeItem(at: tmpDir)
+                    Task { @MainActor in self.setJob(Job(id: key, title: title, stage: "存成伴奏和人聲（AAC）", progress: 1)) }
+                    try store.saveParts(key, inst: inst, voc: voc)
+                    // While the vocals are in memory: where the singing is, and its pitch (評分).
+                    _ = VocalActivity.load(store.file(key, "vocal.act"), vocals: voc)
+                    _ = RefPitch.load(store.file(key, "vocal.pitch"), vocals: voc)
+                    if store.cachedBeats(key) == nil { _ = store.analyzeBeats(key, inst) }
                 }.value
                 if localQueue.isEmpty { await Task.detached { sep.unload() }.value }  // memory back before SenseVoice
                 var s = store.song(key) ?? song
@@ -500,7 +495,6 @@ final class KaraokeModel: ObservableObject {
                 setJob(Job(id: key, title: title, stage: "完成（\(secs / 60):\(String(format: "%02d", secs % 60))）", progress: 1, done: true))
                 separatedNow(key)
             } catch {
-                try? FileManager.default.removeItem(at: tmpDir)
                 if stopping.remove(key) != nil {
                     setJob(Job(id: key, title: title, stage: "已停止", progress: 0, done: true))
                 } else {

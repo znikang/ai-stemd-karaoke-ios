@@ -83,7 +83,12 @@ const char* sdj_separator_report(SDJSeparator* s);
 // Separates 44.1 kHz planar stereo into outDir/{drums,bass,other,vocals}.wav.
 // Blocking (run it on a background thread). Returns NULL or an error message.
 const char* sdj_separate(SDJSeparator* s, const float* left, const float* right, long long frames, const char* outDir);
-// From any thread while sdj_separate runs: 0..1, and stop.
+// Karaoke: separates and returns the two parts in memory, no files: `inst` = every stem
+// but the vocals summed, `voc` = the vocals; each array `frames` floats (44.1 kHz), the
+// caller's. NULL on success, else an error message (valid until the next call).
+const char* sdj_separate_parts(SDJSeparator* s, const float* left, const float* right, long long frames,
+                               float* instL, float* instR, float* vocL, float* vocR);
+// From any thread while sdj_separate / sdj_separate_parts runs: 0..1, and stop.
 float sdj_separator_progress(SDJSeparator* s);
 void sdj_separator_cancel(SDJSeparator* s);
 

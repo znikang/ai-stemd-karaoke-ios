@@ -79,7 +79,8 @@ final class SongStore: @unchecked Sendable {
         return files.first { $0.lastPathComponent.hasPrefix("source.") && !$0.lastPathComponent.contains("-part") }
     }
 
-    /// Keeps a copy of the added file (once).
+    /// Keeps one copy of the added file (once), straight from where it was picked: the
+    /// original may be in iCloud or deleted later, and plays until the song is separated.
     func keepSource(_ file: URL, _ key: String) throws {
         guard sourceURL(key) == nil else { return }
         try FileManager.default.createDirectory(at: dir(key), withIntermediateDirectories: true)
@@ -131,9 +132,19 @@ final class SongStore: @unchecked Sendable {
 
     // MARK: making the two parts
 
-    /// The separated stems (WAVs from the iPhone, or the Mac's files) -> instrumental.m4a +
-    /// vocals.m4a: every stem but `vocals` summed into the instrumental. The inputs are
-    /// deleted. Blocking (seconds).
+    /// 伴奏 and 人聲 in memory -> instrumental.m4a + vocals.m4a, encoded straight to AAC
+    /// (no WAV in between). Blocking (seconds).
+    func saveParts(_ key: String, inst: Stereo, voc: Stereo) throws {
+        try FileManager.default.createDirectory(at: dir(key), withIntermediateDirectories: true)
+        try Self.encodeAAC(inst, to: file(key, "instrumental.m4a"))
+        try Self.encodeAAC(voc, to: file(key, "vocals.m4a"))
+        for name in partNames { try? FileManager.default.removeItem(at: file(key, "\(name).wav")) }
+        // Worked out again from these vocals on the next load.
+        for c in ["vocal.act", "vocal.pitch"] { try? FileManager.default.removeItem(at: file(key, c)) }
+    }
+
+    /// An older Mac's stems (no karaoke files): every stem but `vocals` summed, then AAC.
+    /// The stem files are deleted.
     func makeParts(_ key: String, stems: [URL], vocals: URL) throws {
         var inst: Stereo?
         for u in stems where u != vocals {
@@ -148,16 +159,38 @@ final class SongStore: @unchecked Sendable {
             }
         }
         guard let i = inst else { throw AppError("沒有伴奏的軌") }
-        let instWav = file(key, "instrumental.wav")
-        try Self.writeWav(left: i.left, right: i.right, sampleRate: 44_100, to: instWav)
-        let v = try Stereo.decode(vocals)
-        let vocWav = file(key, "vocals.wav")
-        try Self.writeWav(left: v.left, right: v.right, sampleRate: 44_100, to: vocWav)
-        for u in stems where u != instWav && u != vocWav { try? FileManager.default.removeItem(at: u) }
-        try Self.compressWav(instWav)
-        try Self.compressWav(vocWav)
-        // Worked out again from these vocals on the next load.
-        for c in ["vocal.act", "vocal.pitch"] { try? FileManager.default.removeItem(at: file(key, c)) }
+        try saveParts(key, inst: i, voc: try Stereo.decode(vocals))
+        for u in stems { try? FileManager.default.removeItem(at: u) }
+    }
+
+    /// 44.1 kHz stereo float -> AAC .m4a (256 kbps), through a -part file.
+    static func encodeAAC(_ a: Stereo, to out: URL) throws {
+        let tmp = out.deletingLastPathComponent().appendingPathComponent(".\(out.deletingPathExtension().lastPathComponent)-part.m4a")
+        try? FileManager.default.removeItem(at: tmp)
+        do {
+            guard let fmt = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 44_100, channels: 2, interleaved: false),
+                  let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: 65_536) else { throw AppError("記憶體不足") }
+            let settings: [String: Any] = [
+                AVFormatIDKey: kAudioFormatMPEG4AAC,
+                AVSampleRateKey: 44_100,
+                AVNumberOfChannelsKey: 2,
+                AVEncoderBitRateKey: 256_000,
+            ]
+            let output = try AVAudioFile(forWriting: tmp, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
+            let n = a.count
+            var at = 0
+            while at < n {
+                let len = min(65_536, n - at)
+                guard let ch = buf.floatChannelData else { break }
+                a.left.withUnsafeBufferPointer { ch[0].update(from: $0.baseAddress! + at, count: len) }
+                a.right.withUnsafeBufferPointer { ch[1].update(from: $0.baseAddress! + at, count: len) }
+                buf.frameLength = AVAudioFrameCount(len)
+                try output.write(from: buf)
+                at += len
+            }
+        }  // the file closes here
+        try? FileManager.default.removeItem(at: out)
+        try FileManager.default.moveItem(at: tmp, to: out)
     }
 
     /// Takes the Mac's two karaoke files as they are.

@@ -208,6 +208,51 @@ SDJSeparator* sdj_separator_load(const char* manifest, const char* cacheDir, boo
 
 void sdj_separator_free(SDJSeparator* s) { delete s; }
 const char* sdj_separator_report(SDJSeparator* s) { return s->report.c_str(); }
+const char* sdj_separate_parts(SDJSeparator* s, const float* left, const float* right, long long frames,
+                               float* instL, float* instR, float* vocL, float* vocR) {
+    s->cancel.store(false);
+    s->progress.store(0.f);
+    SeparateOptions opt;
+    opt.threads = 1;
+    opt.chunkSeconds = 30.0;
+    opt.minChunkSeconds = 20.0;
+    std::unique_ptr<TrackData> t;
+    try {
+        t = separate(s->backend, left, right, frames, opt, [s](float p) { s->progress.store(p); }, &s->cancel);
+    } catch (const Cancelled&) {
+        s->error = "已取消";
+        return s->error.c_str();
+    } catch (const std::bad_alloc&) {
+        s->error = "記憶體不足";
+        return s->error.c_str();
+    } catch (const std::exception& e) {
+        s->error = e.what();
+        return s->error.c_str();
+    }
+    if (!t || t->numStems < 4) {
+        s->error = "分軌失敗";
+        return s->error.c_str();
+    }
+    const int vocals = 3;  // kStemNames: drums, bass, other, vocals
+    const int64_t n = std::min<int64_t>(frames, t->length);
+    const float k = 1.f / 32768.f;
+    for (int64_t i = 0; i < n; ++i) {
+        float il = 0.f, ir = 0.f;
+        for (int st = 0; st < t->numStems; ++st) {
+            if (st == vocals) continue;
+            il += t->pcm[st][2 * i] * k;
+            ir += t->pcm[st][2 * i + 1] * k;
+        }
+        instL[i] = il;
+        instR[i] = ir;
+        vocL[i] = t->pcm[vocals][2 * i] * k;
+        vocR[i] = t->pcm[vocals][2 * i + 1] * k;
+    }
+    for (int64_t i = n; i < frames; ++i) instL[i] = instR[i] = vocL[i] = vocR[i] = 0.f;
+    s->progress.store(1.f);
+    return nullptr;
+}
+
 float sdj_separator_progress(SDJSeparator* s) { return s->progress.load(); }
 void sdj_separator_cancel(SDJSeparator* s) { s->cancel.store(true); }
 
