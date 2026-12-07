@@ -198,7 +198,7 @@ target_cfg = {
     # Increased Memory Limit (separation). If signing with your Apple ID refuses
     # it, build with KARAOKE_NO_ENTITLEMENTS=1 (build_local.sh) or clear this.
     "CODE_SIGN_ENTITLEMENTS": f"{SRC}/Karaoke.entitlements",
-    "CURRENT_PROJECT_VERSION": "2",  # +1 for every upload to App Store Connect
+    "CURRENT_PROJECT_VERSION": "6",  # +1 for every upload to App Store Connect
     "DEVELOPMENT_TEAM": "",
     "ENABLE_PREVIEWS": "YES",
     "GCC_PREPROCESSOR_DEFINITIONS": ["$(inherited)", "NDEBUG=1"],  # Eigen bounds checks off (much faster)
