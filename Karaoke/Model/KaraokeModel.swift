@@ -119,9 +119,14 @@ final class KaraokeModel: ObservableObject {
         }
         // CI screenshots (.github/workflows/ios-screens.yml): sing the made-up song.
         let args = ProcessInfo.processInfo.arguments
+        // -demoAt <s>: where; -demoPaused: stay there (App Store shots); -demoBg <theme>.
         if args.contains("-demoSing"), let k = songs.first?.key {
+            func value(_ flag: String) -> String? {
+                args.firstIndex(of: flag).flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil }
+            }
             if args.contains("-demoFire") { defaultBackground = .fire }
-            sing(k, at: 18)
+            if let b = value("-demoBg").flatMap(BgTheme.init(rawValue:)) { defaultBackground = b }
+            sing(k, at: value("-demoAt").flatMap(Double.init) ?? 18, play: !args.contains("-demoPaused"))
         }
     }
 

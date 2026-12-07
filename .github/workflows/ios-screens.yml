@@ -26,22 +26,31 @@ jobs:
         run: |
           set -x
           APP=$(find build/Build/Products -name Karaoke.app -maxdepth 2 | head -1)
-          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 16') and 'Plus' not in x['name'] and 'Pro' not in x['name']))")
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].endswith('Pro Max')))")
           xcrun simctl boot "$DEV"
           xcrun simctl bootstatus "$DEV" -b
+          # 6.9" (Pro Max) with a clean status bar: the shots can go to App Store Connect as they are.
+          xcrun simctl status_bar "$DEV" override --time 9:41 --batteryState charged --batteryLevel 100 \
+            --wifiBars 3 --cellularMode active --cellularBars 4 || true
           xcrun simctl install "$DEV" "$APP"
           DATA=$(xcrun simctl get_app_container "$DEV" com.znikang.karaoke data)
-          python3 scripts/ci_demo_song.py "$DATA/Documents"
+          # The built-in demo song (Demo/) is in the library on the first launch.
           mkdir -p shots
           xcrun simctl launch "$DEV" com.znikang.karaoke -demoSing
           sleep 20
           xcrun simctl io "$DEV" screenshot shots/portrait-singing.png
-          sleep 6
-          xcrun simctl io "$DEV" screenshot shots/portrait-singing-2.png
           xcrun simctl terminate "$DEV" com.znikang.karaoke || true
-          xcrun simctl launch "$DEV" com.znikang.karaoke -demoSing -demoFire
-          sleep 18
-          xcrun simctl io "$DEV" screenshot shots/portrait-fire.png
+          # App Store shots (6.9"): paused in the chorus so the lyrics are on screen.
+          n=1
+          for bg in fire stars glow; do
+            for at in 31.5 41.5; do
+              xcrun simctl launch "$DEV" com.znikang.karaoke -demoSing -demoPaused -demoAt $at -demoBg $bg
+              sleep 12
+              xcrun simctl io "$DEV" screenshot shots/appstore-$n-$bg.png
+              xcrun simctl terminate "$DEV" com.znikang.karaoke || true
+              n=$((n + 1))
+            done
+          done
           xcrun simctl spawn "$DEV" log show --last 3m --predicate 'process == "Karaoke"' --style compact 2>/dev/null | tail -80 > shots/log.txt || true
       - name: Push screenshots
         run: |
