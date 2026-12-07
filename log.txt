@@ -1,0 +1,80 @@
+2026-12-07 02:45:39.382 Df Karaoke[11242:94ca] [com.apple.xpc:connection] [0x105131f80] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-07 02:45:39.421 Df Karaoke[11242:94ca] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [39BF192A-682A-4C34-9EF8-18528C6AAB65] (reporting strategy default)>
+2026-12-07 02:45:39.421 Df Karaoke[11242:94ca] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [DD8EB28B-552A-4EE3-9EDC-FDE73123BF51] (reporting strategy default)>
+2026-12-07 02:45:39.421 Df Karaoke[11242:94ca] [com.apple.network:activity] Set activity <nw_activity 50:1 [39BF192A-682A-4C34-9EF8-18528C6AAB65] (reporting strategy default)> as the global parent
+2026-12-07 02:45:39.421 Df Karaoke[11242:94ca] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-07 02:45:39.421 Df Karaoke[11242:94ca] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001708580>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 564 (elapsed = 1), _expireHandler: (null)
+2026-12-07 02:45:39.421 Df Karaoke[11242:94ca] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002106940> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001708580>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 564 (elapsed = 1))
+2026-12-07 02:45:39.424 Df Karaoke[11242:94ca] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-07 02:45:39.425 Df Karaoke[11242:94ca] [com.apple.xpc:connection] [0x105064f00] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-07 02:45:39.426 Df Karaoke[11242:94ca] [com.apple.runningboard:process] Hit the server for a process handle efcd7400002bea that resolved to: [app<com.znikang.karaoke((null))>:11242]
+2026-12-07 02:45:39.428 Df Karaoke[11242:94ca] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-07 02:45:39.428 Df Karaoke[11242:94ca] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.znikang.karaoke-default  persistentID: 6564D923-AB3A-4B28-B195-AE7EE6E71816
+2026-12-07 02:45:39.429 Df Karaoke[11242:94ca] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10500f550> (6564D923-AB3A-4B28-B195-AE7EE6E71816)
+2026-12-07 02:45:39.441 Df Karaoke[11242:94ca] [com.apple.UIKit:EventDeferring] [0x600002913720] Scene target of event deferring environments did update: scene: 0x10500f550; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-07 02:45:39.441 Df Karaoke[11242:94ca] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10500f550; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.znikang.karaoke-default
+2026-12-07 02:45:39.442 Df Karaoke[11242:94ca] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-07 02:45:39.443 Df Karaoke[11242:94ca] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x10500f550> (6564D923-AB3A-4B28-B195-AE7EE6E71816)
+2026-12-07 02:45:39.444 Df Karaoke[11242:94ca] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.znikang.karaoke-default  persistentID: 6564D923-AB3A-4B28-B195-AE7EE6E71816
+2026-12-07 02:45:39.445 Df Karaoke[11242:94ca] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-07 02:45:39.445 Df Karaoke[11242:94ca] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-07 02:45:39.446 Df Karaoke[11242:94ca] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-07 02:45:39.448 Df Karaoke[11242:94ca] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-07 02:45:39.449 Df Karaoke[11242:94ca] [com.apple.xpc:connection] [0x10522eb90] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-07 02:45:39.502 Df Karaoke[11242:94d2] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-07 02:45:39.502 Df Karaoke[11242:94d2] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x6000017248c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 565 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e61729e0>
+2026-12-07 02:45:39.502 Df Karaoke[11242:94d2] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002106940> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x6000017248c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 565 (elapsed = 1))
+2026-12-07 02:45:39.502 Df Karaoke[11242:94d2] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002106940> for task identifier: 2
+2026-12-07 02:45:39.503 A  Karaoke[11242:94d3] (RunningBoardServices) didChangeInheritances
+2026-12-07 02:45:39.535 Df Karaoke[11242:94ca] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.znikang.karaoke-default  persistentID: 6564D923-AB3A-4B28-B195-AE7EE6E71816
+2026-12-07 02:45:39.535 Df Karaoke[11242:94ca] [com.apple.UIKit:InterfaceStyle] Scene did update interface style to 1, <UIWindowScene: 0x10500f550> (6564D923-AB3A-4B28-B195-AE7EE6E71816)
+2026-12-07 02:45:39.536 Df Karaoke[11242:94ca] [com.apple.UIKit:InterfaceStyle] Push traits update to screen for new style 1, <UIWindowScene: 0x10500f550> (6564D923-AB3A-4B28-B195-AE7EE6E71816)
+2026-12-07 02:45:39.582 Df Karaoke[11242:94ca] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-07 02:45:39.585 Df Karaoke[11242:94ca] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-07 02:45:39.615 A  Karaoke[11242:94d1] (RunningBoardServices) didChangeInheritances
+2026-12-07 02:45:39.836 Df Karaoke[11242:94ca] [com.apple.amp.mediaplayer:RemoteControl] [RCC:0x10510a060:MediaRemote-DefaultPlayer] initWithPlayerPath:【 􁊸 LOCL ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】
+2026-12-07 02:45:39.848 Df Karaoke[11242:94ca] [com.apple.amp.mediaplayer:RemoteControl] [RCC:0x10510a060:MediaRemote-DefaultPlayer] _startMediaRemoteSync | MRMediaRemoteAddCommandHandlerForPlayer [] playerPath=【 􁊸 LOCL ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】
+2026-12-07 02:45:39.848 Df Karaoke[11242:94ca] [com.apple.amp.mediaremote:NowPlaying] [MRNowPlayingOriginClient] Creating MRNowPlayingOriginClient for origin 􁊸 LOCL
+2026-12-07 02:45:39.853 Df Karaoke[11242:94ca] [com.apple.amp.mediaremote:MediaRemote] Set: 【 􁊸 LOCL ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】 setting ActivePlayerPath to <􀽍 default>
+2026-12-07 02:45:39.853 Df Karaoke[11242:94ca] [com.apple.amp.mediaremote:rr] Request: setNowPlayingPlayer<36527095-CFE7-4FBD-8526-A991A00CD275> for 【 􁊸 LOCL ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】 because New player 【 􁊸 LOCL ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】 was added
+2026-12-07 02:45:39.854 Df Karaoke[11242:94d3] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
+2026-12-07 02:45:39.854 Df Karaoke[11242:94d3] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
+2026-12-07 02:45:39.854 Df Karaoke[11242:94d3] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
+2026-12-07 02:45:39.854 Df Karaoke[11242:94ca] [com.apple.xpc:connection] [0x10529bcd0] activating connection: mach=true listener=false peer=false name=com.apple.mediaremoted.xpc
+2026-12-07 02:45:39.855 Df Karaoke[11242:94ca] [com.apple.amp.mediaremote:MediaRemote] MediaRemote server initializing
+2026-12-07 02:45:39.856 Df Karaoke[11242:94ca] [com.apple.amp.mediaplayer:RemoteControl_Oversize] [RCC] reevaluateCanBeNowPlayingApplication: canBeNowPlayingApplication=YES playerPath=【 􁊸 LOCL ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】 commands=(
+    "<MPRemoteCommand: 0x600002149090 type=Play (0) enabled=YES handlers=[0x600000c765e0]>"
+)
+2026-12-07 02:45:39.870 Df Karaoke[11242:94d8] [com.apple.amp.mediaremote:rr] Response: setNowPlayingPlayer<36527095-CFE7-4FBD-8526-A991A00CD275> returned for 【 􁊸 LOCL (iPhone) ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】 in 0.0168 seconds
+2026-12-07 02:45:39.881 Df Karaoke[11242:94ca] [com.apple.amp.mediaplayer:RemoteControl] <MPRemoteCommandCenter: 0x10510a060 (【 􁊸 LOCL (iPhone) ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】)> [MPRemoteCommandCenter] setSupportedCommands (
+    "<MRCommandInfo: 0x600000285380, SeekToPlaybackPosition, enabled = 1, options = {\134n    kMRMediaRemoteCommandInfoCanBeControlledByScrubbingKey = 0;\134n    kMRMediaRemoteCommandInfoSupportsReferencePosition = 0;\134n}>",
+    "<MRCommandInfo: 0x600000285340, PreviousTrack, enabled = 1, options = {\134n}>",
+    "<MRCommandInfo: 0x600000285420, NextTrack, enabled = 1, options = {\134n}>",
+    "<MRCommandInfo: 0x600000285400, TogglePlayPause, enabled = 1, options = {\134n}>",
+    "<MRCommandInfo: 0x600000285460, Pause, enabled = 1, options = {\134n}>",
+    "<MRCommandInfo: 0x600000285440, Play, enabled = 1, options = {\134n}>"
+)
+2026-12-07 02:45:39.882 Df Karaoke[11242:94ca] [com.apple.amp.mediaremote:NowPlaying] [MRNowPlaying] MRMediaRemoteSetCanBeNowPlayingForPlayer 【 􁊸 LOCL (iPhone) ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】 set to YES
+2026-12-07 02:45:39.883 Df Karaoke[11242:94ca] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
+2026-12-07 02:45:39.883 Df Karaoke[11242:94ca] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
+2026-12-07 02:45:39.883 Df Karaoke[11242:94ca] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
+2026-12-07 02:45:40.006 Df Karaoke[11242:94d3] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: sending to MediaRemote
+2026-12-07 02:45:40.011 Df Karaoke[11242:94d3] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting nowPlayingInfo with mergePolicy Replace: <NSCFDictionary 0x6000002851e0 {
+	kMRMediaRemoteNowPlayingInfoDuration = 61
+	kMRMediaRemoteNowPlayingInfoElapsedTime = 41.5
+	kMRMediaRemoteNowPlayingInfoContentItemIdentifier = 0A8FDA7F-D85C-46E0-BB4D-B27539E9B174
+	kMRMediaRemoteNowPlayingInfoArtist = Fire卡啦Ok · 原唱
+	kMRMediaRemoteNowPlayingInfoPlaybackRate = 0
+	kMRMediaRemoteNowPlayingInfoTitle = 示範歌：點燃吧
+	kMRMediaRemoteNowPlayingInfoTimestamp = 2026-12-07 02:45:40 +0000
+}>
+2026-12-07 02:45:40.011 Df Karaoke[11242:94d3] [com.apple.amp.mediaremote:NowPlaying] [NowPlayingInfo] Setting nowPlayingInfo artwork (id: (null)): (null)
+2026-12-07 02:45:40.012 Df Karaoke[11242:94d3] [com.apple.amp.mediaremote:NowPlaying] PlaybackQueueInvalidation: NowPlayingItem for 【 􁊸 LOCL (iPhone) ❯ 􀐥 com.znikang.karaoke (11242) ❯ 􀽍 default 】 changed from
+ item:<(null)>
+ -> 
+item:<0A8FDA7F-D85C-46E0-BB4D-B27539E9B174/示範歌：點燃吧/CalculatedPlaybackPosition: 41.500000/PlaybackRate: 0.000000>
+2026-12-07 02:45:40.028 Df Karaoke[11242:94ca] [com.apple.amp.mediaplayer:RemoteControl] NPIC: setNowPlayingInfo: finished
+2026-12-07 02:45:41.828 Df Karaoke[11242:94ca] [com.apple.network:activity] <nw_activity 50:1 [39BF192A-682A-4C34-9EF8-18528C6AAB65] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 8084ms
+2026-12-07 02:45:41.828 Df Karaoke[11242:94ca] [com.apple.network:activity] <nw_activity 50:2 [DD8EB28B-552A-4EE3-9EDC-FDE73123BF51] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 8084ms
+2026-12-07 02:45:41.828 Df Karaoke[11242:94ca] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [39BF192A-682A-4C34-9EF8-18528C6AAB65] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-07 02:45:41.828 Df Karaoke[11242:94ca] [com.apple.network:activity] Unset the global parent activity
