@@ -47,7 +47,7 @@ struct SettingsView: View {
                     Text("第一次分離會下載約 175 MB 的模型，第一次對歌詞會下載約 230 MB 的 SenseVoice 模型（中英日韓粵）。歌詞不會上網找：可以在「歌詞」貼上歌詞，或交給配對的 Mac 找。")
                 }
                 Section("關於") {
-                    Text("分離模型 htdemucs（Meta，MIT）；歌詞辨識 SenseVoice-Small（FunAudioLLM）經 sherpa-onnx（Apache-2.0）；ONNX Runtime（MIT）；Eigen（MPL-2.0）；demucs.onnx（MIT）；時間伸縮 Signalsmith Stretch（MIT）。")
+                    Text("分離模型 htdemucs（Meta，MIT）；歌詞辨識 SenseVoice-Small（Alibaba Group FunAudioLLM／FunASR，FunASR Model License）經 sherpa-onnx（Apache-2.0）；ONNX Runtime（MIT）；Eigen（MPL-2.0）；demucs.onnx（MIT）；時間伸縮 Signalsmith Stretch（MIT）。")
                         .font(.caption).foregroundStyle(Theme.dim)
                     if let c = Bundle.main.object(forInfoDictionaryKey: "KaraokeCommit") as? String,
                        let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String {

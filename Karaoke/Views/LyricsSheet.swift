@@ -15,6 +15,11 @@ struct LyricsSheet: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(l.sourceLabel + (l.matched.map { String(format: "，對上 %.0f%%", $0 * 100) } ?? ""))
                             .font(.caption).foregroundStyle(Theme.dim)
+                        if l.source == "whisper" {
+                            Label("這是聽人聲寫出來的歌詞，可能不準確（錯字、漏句）。需要的話按下面「貼上歌詞」貼上正確的歌詞，會自動對好時間。",
+                                  systemImage: "exclamationmark.triangle")
+                                .font(.caption).foregroundStyle(.orange)
+                        }
                         HStack(spacing: 10) {
                             Button("早 0.5") { model.shiftLyrics(-500) }.buttonStyle(.bordered)
                             Text(String(format: "%+.1f 秒", Double(l.offsetMs ?? 0) / 1000)).monospacedDigit().frame(width: 64)
@@ -50,7 +55,7 @@ struct LyricsSheet: View {
                 } else {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(model.lyricsStatus.isEmpty ? "這首還沒有歌詞" : model.lyricsStatus).font(.headline)
-                        Text("可以讓 iPhone 聽人聲把歌詞寫出來，或貼上歌詞讓它對時間（比較準）。這個 App 不會上網找歌詞。")
+                        Text("可以讓 iPhone 聽人聲把歌詞寫出來（可能不準確），或貼上歌詞讓它對時間（比較準）。這個 App 不會上網找歌詞。")
                             .font(.subheadline).foregroundStyle(Theme.dim)
                         Spacer()
                     }

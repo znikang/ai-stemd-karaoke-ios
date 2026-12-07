@@ -25,6 +25,7 @@ struct SongLyrics: Codable, Equatable {
         case "aligned": return "\(who) 對時間（逐字）"
         case "whisper": return "\(who) 聽寫"
         case "pasted": return "貼上的歌詞（還沒對時間）"
+        case "demo": return "示範歌（App 內建）"
         default: return "Mac 找的歌詞（逐行）"
         }
     }

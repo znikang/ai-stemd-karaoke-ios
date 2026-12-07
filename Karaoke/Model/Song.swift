@@ -71,6 +71,31 @@ final class SongStore: @unchecked Sendable {
 
     func delete(_ key: String) { try? FileManager.default.removeItem(at: dir(key)) }
 
+    /// The built-in demo song (Demo/ in the app, scripts/make_demo_song.py: written for this
+    /// app and synthesized, so no rights issues), put in the library once, on the first
+    /// launch: something to sing at once, without a song or the separation model.
+    /// Deleted by the user: not put back.
+    static let demoKey = "demo-fire-karaoke"
+    func installDemoIfNeeded() {
+        let flag = "demoInstalled"
+        guard !UserDefaults.standard.bool(forKey: flag) else { return }
+        guard let inst = Bundle.main.url(forResource: "demo_instrumental", withExtension: "m4a"),
+              let voc = Bundle.main.url(forResource: "demo_vocals", withExtension: "m4a"),
+              let lyr = Bundle.main.url(forResource: "demo_lyrics", withExtension: "json") else { return }
+        let key = Self.demoKey
+        do {
+            try FileManager.default.createDirectory(at: dir(key), withIntermediateDirectories: true)
+            for (from, name) in [(inst, "instrumental.m4a"), (voc, "vocals.m4a"), (lyr, "lyrics.json")] {
+                try? FileManager.default.removeItem(at: file(key, name))
+                try FileManager.default.copyItem(at: from, to: file(key, name))
+            }
+            save(Song(key: key, title: "示範歌：點燃吧", engine: "iphone"))
+            UserDefaults.standard.set(true, forKey: flag)
+        } catch {
+            delete(key)
+        }
+    }
+
     // MARK: audio files
 
     /// The file as added, kept as it was (source.<ext>).

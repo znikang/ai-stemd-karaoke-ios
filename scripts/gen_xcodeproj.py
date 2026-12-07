@@ -23,9 +23,11 @@ FILE_TYPES = {
     ".txt": "text",
     ".entitlements": "text.plist.entitlements",
     ".xcprivacy": "text.xml",
+    ".m4a": "file",
+    ".json": "text.json",
 }
 COMPILED = {".swift", ".cpp"}
-RESOURCES = {".xcprivacy"}  # copied into the app (privacy manifest)
+RESOURCES = {".xcprivacy", ".m4a", ".json"}  # copied into the app (privacy manifest, Demo/ song)
 
 
 def oid(*parts):
@@ -196,7 +198,7 @@ target_cfg = {
     # Increased Memory Limit (separation). If signing with your Apple ID refuses
     # it, build with KARAOKE_NO_ENTITLEMENTS=1 (build_local.sh) or clear this.
     "CODE_SIGN_ENTITLEMENTS": f"{SRC}/Karaoke.entitlements",
-    "CURRENT_PROJECT_VERSION": "1",
+    "CURRENT_PROJECT_VERSION": "2",  # +1 for every upload to App Store Connect
     "DEVELOPMENT_TEAM": "",
     "ENABLE_PREVIEWS": "YES",
     "GCC_PREPROCESSOR_DEFINITIONS": ["$(inherited)", "NDEBUG=1"],  # Eigen bounds checks off (much faster)
@@ -211,7 +213,7 @@ target_cfg = {
     "SWIFT_EMIT_LOC_STRINGS": "NO",
     "SWIFT_OBJC_BRIDGING_HEADER": f"{SRC}/Karaoke-Bridging-Header.h",
     "SWIFT_VERSION": "5.0",
-    "TARGETED_DEVICE_FAMILY": "1,2",  # iPhone and iPad
+    "TARGETED_DEVICE_FAMILY": "1",  # iPhone only (on iPad it runs as the iPhone app)
 }
 cfg_ids = {}
 for scope, cfgs in (("project", proj_cfg), ("target", {k: target_cfg for k in proj_cfg})):

@@ -107,6 +107,7 @@ final class KaraokeModel: ObservableObject {
     private let posClock = PosClock()
 
     private init() {
+        store.installDemoIfNeeded()
         songs = store.list()
         queue = (UserDefaults.standard.stringArray(forKey: "queue") ?? []).filter { k in songs.contains { $0.key == k } }
         mac.startDiscovery()
@@ -665,6 +666,9 @@ final class KaraokeModel: ObservableObject {
             if let r = result {
                 saveLyrics(key, r)
                 setJob(Job(id: "lyrics-" + key, title: song.title, stage: "歌詞好了", progress: 1, done: true))
+                if r.source == "whisper" {
+                    flash("歌詞是聽人聲寫出來的，可能不準確；可以在「歌詞」貼上正確的歌詞")
+                }
             } else {
                 setLyricsStatus(key, existing == nil ? "人聲聽不出字" : "")
                 setJob(Job(id: "lyrics-" + key, title: song.title, stage: "聽不出字", progress: 0, done: true))

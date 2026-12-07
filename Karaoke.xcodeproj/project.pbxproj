@@ -13,6 +13,7 @@
 		ABA750BC078E911AD8A65706 = {isa = PBXGroup; children = (
 				57BFC3698A27C11A46B1B41B,
 				C42F7E53330AD8907786E8CF,
+				C27BADAA9930FAFCE3F48D5F,
 				F259467B7976D80ECB9B6F50,
 				55FF0F360FAF010784D4861D,
 				093D605866EAE1CC9CD94E72,
@@ -37,6 +38,14 @@
 				E83B8E95B3EB1F9310DAD4E3,
 				3ACC1CB2A6F05487861153B2,
 			); path = Audio; sourceTree = "<group>"; };
+		F4A3F6DFAFD3934521F28E16 /* demo_instrumental.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_instrumental.m4a; sourceTree = "<group>"; };
+		57306958EF181CF2748F030C /* demo_lyrics.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = demo_lyrics.json; sourceTree = "<group>"; };
+		17ADFD8A8A3F4E4848589E7C /* demo_vocals.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = demo_vocals.m4a; sourceTree = "<group>"; };
+		C27BADAA9930FAFCE3F48D5F = {isa = PBXGroup; children = (
+				F4A3F6DFAFD3934521F28E16,
+				57306958EF181CF2748F030C,
+				17ADFD8A8A3F4E4848589E7C,
+			); path = Demo; sourceTree = "<group>"; };
 		4B2C95B4E13496AC49C1D5CF /* SenseVoiceBridge.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SenseVoiceBridge.cpp; sourceTree = "<group>"; };
 		C78EE4324601FA77BD00373D /* StemDJBridge.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = StemDJBridge.cpp; sourceTree = "<group>"; };
 		FDC333E89272F0EC1B01702B /* StemDJBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StemDJBridge.h; sourceTree = "<group>"; };
@@ -195,6 +204,9 @@
 		2656909AC175D8E3E464DD24 /* StageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C90ECE076A7A9A50A2A8B15C; };
 		0D4F342BCD9C62EA204B10C6 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1247ADCB79280CD71386759; };
 		8E61694143CFCF26CC4DAC16 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8DFA554A7DED6A98953CA23C; };
+		812E46EA9C56090B996E0594 /* demo_instrumental.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F4A3F6DFAFD3934521F28E16; };
+		01823EBBEA9E24D831F4C1BA /* demo_lyrics.json in Resources */ = {isa = PBXBuildFile; fileRef = 57306958EF181CF2748F030C; };
+		34B39D03C38F3DB7E32E04BE /* demo_vocals.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 17ADFD8A8A3F4E4848589E7C; };
 		B8DF2142CA9D3DE589421C86 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		ACA8210ACF09FEBCE608EF74 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B8DF2142CA9D3DE589421C86; };
 		814BAFFC784DCE09F9CA0D01 /* onnxruntime.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = onnxruntime.xcframework; path = Vendor/onnxruntime.xcframework; sourceTree = SOURCE_ROOT; };
@@ -255,6 +267,9 @@
 		B38B8EFCFFAEB0E290034F10 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
 				ACA8210ACF09FEBCE608EF74,
 				8E61694143CFCF26CC4DAC16,
+				812E46EA9C56090B996E0594,
+				01823EBBEA9E24D831F4C1BA,
+				34B39D03C38F3DB7E32E04BE,
 			); runOnlyForDeploymentPostprocessing = 0; };
 		49C11BA815E610530ABB6BAC /* Build number */ = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (
 			); inputPaths = (
@@ -328,7 +343,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Karaoke/Karaoke.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -359,7 +374,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_OBJC_BRIDGING_HEADER = "Karaoke/Karaoke-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -369,7 +384,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Karaoke/Karaoke.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -400,7 +415,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_OBJC_BRIDGING_HEADER = "Karaoke/Karaoke-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
